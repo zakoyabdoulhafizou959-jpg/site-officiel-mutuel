@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiliSoin — La Santé Militaire Réinventée</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05060a;
+    --bg-2:#0a0b14;
+    --surface:rgba(255,255,255,0.03);
+    --surface-2:rgba(255,255,255,0.06);
+    --border:rgba(255,255,255,0.08);
+    --text:#ffffff;
+    --text-dim:#8a8f9e;
+    --text-muted:#5a5f6e;
+    --accent-1:#7c5cff;
+    --accent-2:#00d4ff;
+    --accent-3:#ff4d8f;
+    --accent-4:#00ff9d;
+    --gradient-1:linear-gradient(135deg,#7c5cff 0%,#00d4ff 100%);
+    --gradient-2:linear-gradient(135deg,#ff4d8f 0%,#7c5cff 100%);
+    --gradient-3:linear-gradient(135deg,#00ff9d 0%,#00d4ff 100%);
+    --gradient-4:linear-gradient(135deg,#ffb800 0%,#ff4d8f 100%);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ===== ANIMATED BACKGROUND ORBS ===== */
+  .bg-orbs{
+    position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  }
+  .orb{
+    position:absolute;border-radius:50%;
+    filter:blur(100px);opacity:.5;
+    animation:float 20s infinite ease-in-out;
+  }
+  .orb-1{width:600px;height:600px;background:#7c5cff;top:-200px;left:-100px;animation-delay:0s}
+  .orb-2{width:500px;height:500px;background:#00d4ff;top:30%;right:-150px;animation-delay:-5s}
+  .orb-3{width:700px;height:700px;background:#ff4d8f;bottom:-200px;left:20%;animation-delay:-10s;opacity:.3}
+  .orb-4{width:400px;height:400px;background:#00ff9d;top:60%;left:-100px;animation-delay:-15s;opacity:.25}
+  @keyframes float{
+    0%,100%{transform:translate(0,0) scale(1)}
+    33%{transform:translate(100px,-50px) scale(1.1)}
+    66%{transform:translate(-50px,80px) scale(.9)}
+  }
+
+  /* ===== GRID BACKGROUND ===== */
+  .grid-bg{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(ellipse at center,black 30%,transparent 70%);
+    -webkit-mask-image:radial-gradient(ellipse at center,black 30%,transparent 70%);
+  }
+
+  /* ===== NAVBAR ===== */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:1rem 2rem;
+    background:rgba(5,6,10,0.7);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-container{
+    max-width:1400px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{
+    display:flex;align-items:center;gap:.8rem;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:1.4rem;font-weight:700;
+    text-decoration:none;color:var(--text);
+  }
+  .logo img{
+    height:42px;
+    width:auto;
+    border-radius:8px;
+  }
+  .logo-text{
+    background:var(--gradient-1);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .nav-links{display:flex;gap:2.5rem;list-style:none}
+  .nav-links a{
+    color:var(--text-dim);text-decoration:none;font-size:.9rem;font-weight:500;
+    transition:color .3s;
+  }
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{
+    padding:.6rem 1.2rem;
+    background:var(--gradient-1);
+    border-radius:10px;
+    color:#fff!important;
+    font-weight:600;
+    box-shadow:0 0 20px rgba(124,92,255,.4);
+  }
+  .burger{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer}
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    padding:8rem 2rem 4rem;
+    position:relative;text-align:center;
+    z-index:1;
+  }
+  .hero-content{max-width:1000px;position:relative;z-index:2}
+  
+  /* Logo central */
+  .hero-logo{
+    margin-bottom:2rem;
+  }
+  .hero-logo img{
+    width:280px;
+    height:auto;
+    filter:drop-shadow(0 20px 60px rgba(124,92,255,.3));
+    animation:logoFloat 4s ease-in-out infinite;
+  }
+  @keyframes logoFloat{
+    0%,100%{transform:translateY(0px)}
+    50%{transform:translateY(-12px)}
+  }
+
+  .pill{
+    display:inline-flex;align-items:center;gap:.6rem;
+    padding:.5rem 1.2rem;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:50px;
+    font-size:.85rem;font-weight:500;
+    color:var(--text-dim);
+    margin-bottom:1.5rem;
+    backdrop-filter:blur(10px);
+  }
+  .pill-dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--accent-4);
+    box-shadow:0 0 10px var(--accent-4);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+  
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(2.5rem,7vw,5.5rem);
+    font-weight:700;
+    line-height:1.05;
+    letter-spacing:-.04em;
+    margin-bottom:1.5rem;
+  }
+  h1 .gradient-text{
+    background:var(--gradient-1);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    background-size:200% 200%;
+    animation:gradientShift 5s ease infinite;
+  }
+  @keyframes gradientShift{
+    0%,100%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+  }
+  .hero-sub{
+    font-size:clamp(1rem,1.8vw,1.25rem);
+    color:var(--text-dim);
+    max-width:680px;margin:0 auto 2.5rem;
+    font-weight:400;
+  }
+  .hero-cta{
+    display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+    margin-bottom:4rem;
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn{
+    display:inline-flex;align-items:center;gap:.7rem;
+    padding:1rem 1.8rem;
+    border-radius:12px;
+    font-weight:600;font-size:.95rem;
+    text-decoration:none;cursor:pointer;border:none;
+    transition:all .3s cubic-bezier(.4,0,.2,1);
+    position:relative;overflow:hidden;
+  }
+  .btn-primary{
+    background:var(--gradient-1);
+    color:#fff;
+    box-shadow:0 10px 40px rgba(124,92,255,.4);
+  }
+  .btn-primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 15px 50px rgba(124,92,255,.6);
+  }
+  .btn-ghost{
+    background:var(--surface);
+    color:var(--text);
+    border:1px solid var(--border);
+    backdrop-filter:blur(10px);
+    text-decoration:none;
+  }
+  .btn-ghost:hover{
+    background:var(--surface-2);
+    border-color:rgba(255,255,255,.2);
+    transform:translateY(-3px);
+  }
+  .btn svg{width:18px;height:18px}
+
+  /* ===== DEVICE MOCKUPS ===== */
+  .mockups{
+    display:flex;justify-content:center;align-items:flex-end;
+    gap:2rem;flex-wrap:wrap;
+    margin-top:2rem;
+    perspective:1500px;
+  }
+  .phone-mockup{
+    width:240px;height:480px;
+    background:linear-gradient(145deg,#1a1b26,#0a0b14);
+    border-radius:36px;
+    border:2px solid rgba(255,255,255,.1);
+    padding:12px;
+    position:relative;
+    box-shadow:
+      0 50px 100px rgba(0,0,0,.5),
+      0 0 60px rgba(124,92,255,.2),
+      inset 0 0 0 1px rgba(255,255,255,.05);
+    transform:rotateY(-10deg) rotateX(5deg);
+    animation:phoneFloat 6s ease-in-out infinite;
+  }
+  @keyframes phoneFloat{
+    0%,100%{transform:rotateY(-10deg) rotateX(5deg) translateY(0)}
+    50%{transform:rotateY(-10deg) rotateX(5deg) translateY(-15px)}
+  }
+  .phone-screen{
+    width:100%;height:100%;
+    background:linear-gradient(160deg,#7c5cff 0%,#00d4ff 100%);
+    border-radius:26px;
+    position:relative;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:1.5rem;
+  }
+  .phone-screen::before{
+    content:'';position:absolute;top:10px;left:50%;transform:translateX(-50%);
+    width:80px;height:22px;background:#000;border-radius:20px;z-index:2;
+  }
+  .phone-screen-content{
+    text-align:center;color:#fff;
+  }
+  .phone-screen-content .icon{
+    width:60px;height:60px;margin:0 auto 1rem;
+    background:rgba(255,255,255,.2);
+    border-radius:16px;
+    display:flex;align-items:center;justify-content:center;
+    backdrop-filter:blur(10px);
+  }
+  .phone-screen-content .icon svg{width:30px;height:30px;fill:#fff}
+  .phone-screen-content h4{font-size:1.1rem;margin-bottom:.3rem}
+  .phone-screen-content p{font-size:.75rem;opacity:.9}
+
+  /* ===== STATS BAR ===== */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:2rem;
+    max-width:1000px;margin:4rem auto 0;
+    padding:2rem;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:20px;
+    backdrop-filter:blur(20px);
+  }
+  .stat{text-align:center}
+  .stat-num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:2.5rem;font-weight:700;
+    background:var(--gradient-1);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    line-height:1;
+  }
+  .stat-label{color:var(--text-dim);font-size:.85rem;margin-top:.3rem}
+
+  /* ===== SECTIONS ===== */
+  section{padding:8rem 2rem;position:relative;z-index:1}
+  .container{max-width:1300px;margin:0 auto}
+  .section-head{text-align:center;margin-bottom:5rem}
+  .section-num{
+    display:inline-block;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:.85rem;font-weight:600;
+    color:var(--accent-2);
+    letter-spacing:3px;
+    margin-bottom:1rem;
+  }
+  .section-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(2rem,5vw,3.8rem);
+    font-weight:700;
+    line-height:1.1;
+    letter-spacing:-.03em;
+    margin-bottom:1.2rem;
+    max-width:900px;margin-left:auto;margin-right:auto;
+  }
+  .section-title .accent{
+    background:var(--gradient-1);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .section-title .accent-2{
+    background:var(--gradient-2);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .section-title .accent-3{
+    background:var(--gradient-3);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .section-desc{
+    color:var(--text-dim);
+    font-size:1.1rem;
+    max-width:650px;margin:0 auto;
+  }
+
+  /* ===== FEATURE GRID ===== */
+  .features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:1.5rem;
+  }
+  .feature{
+    padding:2rem;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    transition:all .4s cubic-bezier(.4,0,.2,1);
+    position:relative;overflow:hidden;
+  }
+  .feature::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(124,92,255,.15),transparent 40%);
+    opacity:0;transition:opacity .4s;
+    pointer-events:none;
+  }
+  .feature:hover::before{opacity:1}
+  .feature:hover{
+    transform:translateY(-6px);
+    border-color:rgba(124,92,255,.3);
+    background:rgba(255,255,255,.05);
+  }
+  .feature-icon{
+    width:52px;height:52px;
+    border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:1.2rem;
+    position:relative;
+  }
+  .feature-icon.g1{background:linear-gradient(135deg,rgba(124,92,255,.2),rgba(0,212,255,.2));border:1px solid rgba(124,92,255,.3)}
+  .feature-icon.g2{background:linear-gradient(135deg,rgba(255,77,143,.2),rgba(124,92,255,.2));border:1px solid rgba(255,77,143,.3)}
+  .feature-icon.g3{background:linear-gradient(135deg,rgba(0,255,157,.2),rgba(0,212,255,.2));border:1px solid rgba(0,255,157,.3)}
+  .feature-icon.g4{background:linear-gradient(135deg,rgba(255,184,0,.2),rgba(255,77,143,.2));border:1px solid rgba(255,184,0,.3)}
+  .feature-icon svg{width:24px;height:24px;fill:#fff}
+  .feature h3{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:1.2rem;font-weight:600;
+    margin-bottom:.6rem;
+  }
+  .feature p{color:var(--text-dim);font-size:.95rem;line-height:1.6}
+
+  /* ===== DOWNLOAD SECTION ===== */
+  .download-section{
+    padding:8rem 2rem;
+    position:relative;z-index:1;
+  }
+  .download-wrapper{
+    max-width:1100px;margin:0 auto;
+    background:linear-gradient(145deg,rgba(124,92,255,.08),rgba(0,212,255,.05));
+    border:1px solid var(--border);
+    border-radius:32px;
+    padding:4rem 3rem;
+    backdrop-filter:blur(20px);
+    position:relative;overflow:hidden;
+  }
+  .download-wrapper::before{
+    content:'';position:absolute;top:-50%;right:-20%;
+    width:600px;height:600px;
+    background:radial-gradient(circle,rgba(124,92,255,.3),transparent 70%);
+    filter:blur(60px);
+    pointer-events:none;
+  }
+  .download-wrapper::after{
+    content:'';position:absolute;bottom:-50%;left:-20%;
+    width:600px;height:600px;
+    background:radial-gradient(circle,rgba(0,212,255,.2),transparent 70%);
+    filter:blur(60px);
+    pointer-events:none;
+  }
+  .download-head{text-align:center;margin-bottom:3rem;position:relative;z-index:1}
+  .download-head h2{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(2rem,4vw,3rem);
+    font-weight:700;
+    margin-bottom:1rem;
+    letter-spacing:-.02em;
+  }
+  .download-head h2 .gradient-text{
+    background:var(--gradient-1);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .download-head p{color:var(--text-dim);font-size:1.1rem}
+
+  .download-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:1.5rem;
+    position:relative;z-index:1;
+  }
+  .download-card{
+    padding:2rem;
+    background:rgba(10,11,20,.6);
+    border:1px solid var(--border);
+    border-radius:20px;
+    backdrop-filter:blur(20px);
+    transition:all .4s cubic-bezier(.4,0,.2,1);
+    position:relative;overflow:hidden;
+    text-decoration:none;color:var(--text);
+    display:block;
+  }
+  .download-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:3px;
+    background:var(--card-gradient,var(--gradient-1));
+    transform:scaleX(0);transform-origin:left;
+    transition:transform .5s;
+  }
+  .download-card:hover::before{transform:scaleX(1)}
+  .download-card:hover{
+    transform:translateY(-8px);
+    border-color:rgba(124,92,255,.4);
+    background:rgba(20,22,40,.8);
+    box-shadow:0 30px 60px rgba(0,0,0,.4),0 0 40px rgba(124,92,255,.2);
+  }
+  .download-card.patient{--card-gradient:var(--gradient-1)}
+  .download-card.pharmacie{--card-gradient:var(--gradient-3)}
+
+  .dc-head{
+    display:flex;align-items:center;gap:1rem;
+    margin-bottom:1.5rem;
+  }
+  .dc-icon{
+    width:56px;height:56px;
+    border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+    position:relative;
+  }
+  .dc-icon.patient{background:var(--gradient-1);box-shadow:0 10px 30px rgba(124,92,255,.4)}
+  .dc-icon.pharmacie{background:var(--gradient-3);box-shadow:0 10px 30px rgba(0,255,157,.4)}
+  .dc-icon svg{width:28px;height:28px;fill:#fff}
+  .dc-title{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700}
+  .dc-subtitle{color:var(--text-dim);font-size:.85rem}
+
+  .dc-features{
+    list-style:none;margin-bottom:1.8rem;
+  }
+  .dc-features li{
+    display:flex;align-items:center;gap:.6rem;
+    padding:.5rem 0;
+    color:var(--text-dim);font-size:.9rem;
+  }
+  .dc-features li::before{
+    content:'';width:16px;height:16px;
+    background:var(--card-gradient,var(--gradient-1));
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+    background-size:12px;background-repeat:no-repeat;background-position:center;
+  }
+
+  .dc-btn{
+    display:flex;align-items:center;justify-content:center;gap:.7rem;
+    width:100%;
+    padding:1rem;
+    background:var(--card-gradient,var(--gradient-1));
+    border-radius:12px;
+    color:#fff;font-weight:600;font-size:.95rem;
+    transition:all .3s;
+    box-shadow:0 8px 20px rgba(0,0,0,.3);
+    text-decoration:none;
+    margin-bottom:.8rem;
+  }
+  .download-card:hover .dc-btn{
+    transform:translateY(-2px);
+    box-shadow:0 12px 30px rgba(124,92,255,.5);
+  }
+  .dc-btn svg{width:18px;height:18px;fill:#fff}
+  .dc-platforms{
+    display:flex;gap:.5rem;margin-top:.5rem;justify-content:center;flex-wrap:wrap;
+  }
+  .platform-tag{
+    padding:.3rem .7rem;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:6px;
+    font-size:.7rem;color:var(--text-dim);
+    font-weight:500;
+  }
+  .platform-tag.primary{
+    background:rgba(124,92,255,.15);
+    border-color:rgba(124,92,255,.3);
+    color:var(--accent-2);
+  }
+
+  /* ===== SUMMARY ===== */
+  .summary{
+    padding:8rem 2rem;
+    position:relative;z-index:1;
+  }
+  .summary-box{
+    max-width:1000px;margin:0 auto;
+    padding:4rem 3rem;
+    background:linear-gradient(145deg,rgba(124,92,255,.1),rgba(255,77,143,.05));
+    border:1px solid var(--border);
+    border-radius:32px;
+    backdrop-filter:blur(20px);
+    text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .summary-box::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 50% 0%,rgba(124,92,255,.2),transparent 50%);
+    pointer-events:none;
+  }
+  .summary-box h2{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(1.8rem,4vw,3rem);
+    font-weight:700;
+    margin-bottom:1rem;
+    letter-spacing:-.02em;
+    position:relative;
+  }
+  .summary-box h2 .accent{
+    background:var(--gradient-1);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .summary-box > p{
+    color:var(--text-dim);font-size:1.1rem;
+    max-width:600px;margin:0 auto 2rem;
+    position:relative;
+  }
+  .tags{
+    display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;
+    position:relative;
+  }
+  .tag{
+    padding:.7rem 1.3rem;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:50px;
+    font-size:.9rem;font-weight:500;
+    transition:all .3s;
+    backdrop-filter:blur(10px);
+  }
+  .tag:hover{
+    background:var(--surface-2);
+    border-color:rgba(124,92,255,.4);
+    transform:translateY(-3px);
+  }
+
+  /* ===== FOOTER ===== */
+  footer{
+    padding:3rem 2rem;
+    border-top:1px solid var(--border);
+    text-align:center;
+    position:relative;z-index:1;
+  }
+  footer p{color:var(--text-muted);font-size:.85rem;margin-bottom:.3rem}
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+  .reveal.active{opacity:1;transform:translateY(0)}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:768px){
+    .nav-links{display:none}
+    .burger{display:block}
+    nav{padding:1rem}
+    section{padding:5rem 1rem}
+    .hero{padding:7rem 1rem 3rem}
+    .download-wrapper{padding:3rem 1.5rem}
+    .summary-box{padding:3rem 1.5rem}
+    .phone-mockup{width:200px;height:400px}
+    .stats{grid-template-columns:repeat(2,1fr);gap:1.5rem}
+    .hero-logo img{width:200px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+</div>
+<div class="grid-bg"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-container">
+    <a href="#" class="logo">
+      <img src="https://f005.backblazeb2.com/file/mutuelle/ChatGPT%20Image%2027%20juin%202026%2C%2017_45_54.png" alt="MiliSoin">
+      <span class="logo-text">MiliSoin</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#patient">Patient</a></li>
+      <li><a href="#pharmacie">Pharmacie</a></li>
+      <li><a href="#download" class="nav-cta">Télécharger</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <!-- Logo central -->
+    <div class="hero-logo">
+      <img src="https://f005.backblazeb2.com/file/mutuelle/ChatGPT%20Image%2027%20juin%202026%2C%2017_45_54.png" alt="MiliSoin - La santé militaire réinventée">
+    </div>
+
+    <div class="pill">
+      <span class="pill-dot"></span>
+      Plateforme officielle de santé militaire — Niger
+    </div>
+    <h1>
+      La santé militaire,<br>
+      <span class="gradient-text">réinventée.</span>
+    </h1>
+    <p class="hero-sub">
+      MiliSoin connecte patients, pharmaciens et mutuelle dans une plateforme intelligente, sécurisée et entièrement sans papier. Une révolution numérique au service de ceux qui servent.
+    </p>
+    <div class="hero-cta">
+      <a href="https://f005.backblazeb2.com/file/mutuelle/app-release.apk" class="btn btn-primary" download>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        Télécharger l'app Android
+      </a>
+      <a href="https://mutuelle-patient-orpin.vercel.app/" target="_blank" class="btn btn-ghost">
+        Accéder à la version web
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+      </a>
+    </div>
+
+    <div class="mockups">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <div class="phone-screen-content">
+            <div class="icon">
+              <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+            </div>
+            <h4>MiliSoin</h4>
+            <p>Votre santé, en un clic</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Sans papier</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Zéro</div>
+        <div class="stat-label">Fraude possible</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Disponible</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">&lt;30s</div>
+        <div class="stat-label">Traitement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATIENT -->
+<section id="patient">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-num">01 — PATIENT</div>
+      <h2 class="section-title">La santé <span class="accent">à portée de main</span></h2>
+      <p class="section-desc">Une expérience de soins repensée : simple, rapide, sereine. Envoyez vos ordonnances depuis votre téléphone, où que vous soyez, sans attente ni formalités inutiles.</p>
+    </div>
+    <div class="features">
+      <div class="feature reveal">
+        <div class="feature-icon g1">
+          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+        </div>
+        <h3>Gagnez un temps précieux</h3>
+        <p>Fini les déplacements inutiles, les files d'attente interminables et les paperasses. Envoyez vos ordonnances en quelques secondes, depuis votre téléphone, où que vous soyez — au quartier, en mission ou à domicile.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon g1">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        </div>
+        <h3>Suivi en temps réel</h3>
+        <p>Suivez l'état de votre demande comme vous suivez un colis. De l'envoi à la délivrance, chaque étape est transparente. Plus d'incertitude, plus d'attente stressante.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon g1">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+        </div>
+        <h3>Zéro document perdu</h3>
+        <p>Votre ordonnance et vos droits sont numérisés et sécurisés dans le cloud. Plus jamais de papier abîmé, déchiré, mouillé ou égaré dans un tiroir. Votre santé en sécurité numérique.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon g1">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        </div>
+        <h3>Identité sécurisée</h3>
+        <p>Chaque militaire et agent des forces reçoit une carte numérique unique, infalsifiable, adaptée à son corps : Infanterie, Garde Nationale, Gendarmerie, Police Nationale. Une protection totale contre les fraudes.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon g1">
+          <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+        </div>
+        <h3>Ultra simple d'utilisation</h3>
+        <p>Prenez une photo claire de votre ordonnance, l'assistant IA s'occupe du reste. Aucune compétence technique requise. L'application est pensée pour être utilisée par tous, sans formation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHARMACIE -->
+<section id="pharmacie">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-num">02 — PHARMACIE</div>
+      <h2 class="section-title">Service <span class="accent-3">fluide et intelligent</span></h2>
+      <p class="section-desc">Délivrance transparente, charge de travail réduite et risques financiers totalement éliminés pour les officines partenaires de la mutuelle.</p>
+    </div>
+    <div class="features">
+      <div class="feature reveal">
+        <div class="feature-icon g3">
+          <svg viewBox="0 0 24 24"><path d="M3 11h8V3H3v8zm2-6h4v4H5V5zm8-2v8h8V3h-8zm6 6h-4V5h4v4zM3 21h8v-8H3v8zm2-6h4v4H5v-4zm13-2h-2v3h-3v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
+        </div>
+        <h3>Vérification instantanée</h3>
+        <p>Un simple scan du QR code généré par l'application patient valide en une fraction de seconde l'authenticité de la prise en charge. Fin des faux papiers et des vérifications manuelles fastidieuses.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon g3">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .89-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.11-.9-2-2-2m-8.5 13H8v-2.5H5.5v-2H8V9h2.5v2.5H13v2h-2.5V16M19 13h-3v3h-2v-3h-3v-2h3V8h2v3h3v2z"/></svg>
+        </div>
+        <h3>Délivrance partielle intelligente</h3>
+        <p>Un produit manquant ? Pas de problème. Validez uniquement ce que vous avez en stock. Les médicaments restants demeurent disponibles pour une délivrance ultérieure, sans blocage pour le patient.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon g3">
+          <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a.9959.9959 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+        </div>
+        <h3>Saisie libre "Hors-Liste"</h3>
+        <p>Un médicament exceptionnel ne figure pas dans la liste ? Un champ de saisie libre permet au pharmacien de le taper directement. Aucun patient n'est bloqué, aucune rupture de parcours de soins.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon g3">
+          <svg viewBox="0 0 24 24"><path d="M23 12l-2.44-2.78.34-3.68-3.61-.82-1.89-3.18L12 3 8.6 1.54 6.71 4.72l-3.61.81.34 3.68L1 12l2.44 2.78-.34 3.69 3.61.82 1.89 3.18L12 21l3.4 1.46 1.89-3.18 3.61-.82-.34-3.68L23 12z"/></svg>
+        </div>
+        <h3>Zéro impayé, zéro risque</h3>
+        <p>Validation numérique instantanée par la mutuelle. La part couverte est automatiquement prise en charge. Remboursement propre, rapide, sans papier ni litige. Une sécurité financière totale pour les pharmaciens.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section id="download" class="download-section">
+  <div class="download-wrapper">
+    <div class="download-head reveal">
+      <div class="section-num">TÉLÉCHARGER</div>
+      <h2>Choisissez <span class="gradient-text">votre plateforme</span></h2>
+      <p>Deux applications conçues pour chaque profil utilisateur. Installation gratuite, sécurisée et immédiate.</p>
+    </div>
+
+    <div class="download-grid">
+      <!-- PATIENT -->
+      <div class="download-card patient reveal">
+        <div class="dc-head">
+          <div class="dc-icon patient">
+            <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+          </div>
+          <div>
+            <div class="dc-title">Patient</div>
+            <div class="dc-subtitle">Application mobile</div>
+          </div>
+        </div>
+        <ul class="dc-features">
+          <li>Envoi d'ordonnances en 1 clic</li>
+          <li>Suivi en temps réel</li>
+          <li>Carte numérique sécurisée</li>
+          <li>Notifications instantanées</li>
+        </ul>
+        <a href="https://f005.backblazeb2.com/file/mutuelle/app-release.apk" class="dc-btn" download>
+          <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Télécharger pour Android
+        </a>
+        <a href="https://mutuelle-patient-orpin.vercel.app/" target="_blank" class="dc-btn" style="background:var(--surface);border:1px solid var(--border);box-shadow:none;margin-top:.5rem">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+          Version Web (iOS / Autres)
+        </a>
+        <div class="dc-platforms">
+          <span class="platform-tag primary">Android APK</span>
+          <span class="platform-tag">iOS (Web)</span>
+          <span class="platform-tag">Tous navigateurs</span>
+        </div>
+      </div>
+
+      <!-- PHARMACIE -->
+      <div class="download-card pharmacie reveal">
+        <div class="dc-head">
+          <div class="dc-icon pharmacie">
+            <svg viewBox="0 0 24 24"><path d="M3 11h8V3H3v8zm2-6h4v4H5V5zm8-2v8h8V3h-8zm6 6h-4V5h4v4zM3 21h8v-8H3v8zm2-6h4v4H5v-4zm13-2h-2v3h-3v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
+          </div>
+          <div>
+            <div class="dc-title">Pharmacie</div>
+            <div class="dc-subtitle">Logiciel d'officine</div>
+          </div>
+        </div>
+        <ul class="dc-features">
+          <li>Scan QR code instantané</li>
+          <li>Délivrance partielle dynamique</li>
+          <li>Saisie libre hors-liste</li>
+          <li>Validation en ligne sécurisée</li>
+        </ul>
+        <a href="https://f005.backblazeb2.com/file/mutuelle/MiliSoin%20Pharmacie%20Setup%201.0.0.exe" class="dc-btn" download>
+          <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Télécharger pour Windows
+        </a>
+        <div class="dc-platforms">
+          <span class="platform-tag primary">Windows 10/11</span>
+          <span class="platform-tag">Installateur .exe</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="summary">
+  <div class="summary-box reveal">
+    <div class="section-num">POUR TOUS</div>
+    <h2>En résumé, <span class="accent">MiliSoin</span> c'est :</h2>
+    <p>La convergence de la technologie, de la sécurité et de l'humanité au service de ceux qui nous protègent. Une solution qui honore l'engagement de nos forces armées et de sécurité.</p>
+    <div class="tags">
+      <span class="tag">⚡ Rapidité</span>
+      <span class="tag">🔒 Sécurité</span>
+      <span class="tag">📱 Simplicité</span>
+      <span class="tag">🌍 Écologie</span>
+      <span class="tag">🎯 Précision</span>
+      <span class="tag">🤝 Confiance</span>
+      <span class="tag">🏥 Disponibilité</span>
+      <span class="tag">💪 Solidarité</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo" style="justify-content:center;margin-bottom:1rem">
+    <img src="https://f005.backblazeb2.com/file/mutuelle/ChatGPT%20Image%2027%20juin%202026%2C%2017_45_54.png" alt="MiliSoin" style="height:36px;width:auto;border-radius:6px;">
+    <span class="logo-text">MiliSoin</span>
+  </div>
+  <p>© 2026 MiliSoin — La santé militaire réinventée</p>
+  <p style="color:var(--text-muted);font-size:.8rem;">Conçu avec passion et engagement pour ceux qui servent la nation</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('active');
+      }
+    });
+  }, {threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Mouse glow effect on features
+  document.querySelectorAll('.feature').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      card.style.setProperty('--mx', x + '%');
+      card.style.setProperty('--my', y + '%');
+    });
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e){
+      const target = document.querySelector(this.getAttribute('href'));
+      if(target){
+        e.preventDefault();
+        target.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
