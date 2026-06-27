@@ -117,9 +117,8 @@
     position:relative;text-align:center;
     z-index:1;
   }
-  .hero-content{max-width:1000px;position:relative;z-index:2}
+  .hero-content{max-width:1100px;position:relative;z-index:2}
   
-  /* Logo central */
   .hero-logo{
     margin-bottom:2rem;
   }
@@ -132,6 +131,58 @@
   @keyframes logoFloat{
     0%,100%{transform:translateY(0px)}
     50%{transform:translateY(-12px)}
+  }
+
+  /* ===== ANIMATIONS MÉDICALES ===== */
+  .medical-animations{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1.2rem;
+    margin:2.5rem auto;
+    max-width:750px;
+  }
+  .medical-anim{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:.8rem;
+    transition:all .4s cubic-bezier(.4,0,.2,1);
+    backdrop-filter:blur(10px);
+    cursor:default;
+    position:relative;
+    overflow:hidden;
+  }
+  .medical-anim::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at center,rgba(124,92,255,.1),transparent 70%);
+    opacity:0;
+    transition:opacity .4s;
+    pointer-events:none;
+  }
+  .medical-anim:hover::after{opacity:1}
+  .medical-anim:hover{
+    transform:translateY(-8px) scale(1.03);
+    border-color:rgba(124,92,255,.4);
+    box-shadow:0 20px 40px rgba(0,0,0,.3),0 0 40px rgba(124,92,255,.15);
+  }
+  .medical-anim video{
+    width:100%;
+    height:110px;
+    object-fit:cover;
+    border-radius:10px;
+    display:block;
+    background:rgba(0,0,0,.3);
+  }
+  .medical-anim .label{
+    font-size:.7rem;
+    color:var(--text-dim);
+    text-align:center;
+    margin-top:.5rem;
+    font-weight:600;
+    letter-spacing:.5px;
+    text-transform:uppercase;
   }
 
   .pill{
@@ -179,7 +230,7 @@
   }
   .hero-cta{
     display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
-    margin-bottom:4rem;
+    margin-bottom:2rem;
   }
 
   /* ===== BUTTONS ===== */
@@ -598,6 +649,16 @@
     .phone-mockup{width:200px;height:400px}
     .stats{grid-template-columns:repeat(2,1fr);gap:1.5rem}
     .hero-logo img{width:200px}
+    .medical-animations{
+      grid-template-columns:repeat(2,1fr);
+      gap:.8rem;
+      max-width:400px;
+    }
+    .medical-anim video{height:80px}
+  }
+  @media(max-width:480px){
+    .medical-animations{grid-template-columns:1fr 1fr;gap:.6rem}
+    .medical-anim video{height:70px}
   }
 </style>
 </head>
@@ -654,6 +715,26 @@
         Accéder à la version web
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
       </a>
+    </div>
+
+    <!-- ✅ 4 ANIMATIONS MÉDICALES -->
+    <div class="medical-animations">
+      <div class="medical-anim">
+        <video src="https://cdnl.iconscout.com/lottie/premium/preview-watermark/medical-store-animation-gif-download-13539829.mp4" autoplay loop muted playsinline></video>
+        <div class="label">🏥 Pharmacie</div>
+      </div>
+      <div class="medical-anim">
+        <video src="https://cdnl.iconscout.com/lottie/premium/preview-watermark/medicine-animation-gif-download-11090504.mp4" autoplay loop muted playsinline></video>
+        <div class="label">💊 Médicaments</div>
+      </div>
+      <div class="medical-anim">
+        <video src="https://cdnl.iconscout.com/lottie/premium/preview-watermark/ambulance-animation-gif-download-12176285.mp4" autoplay loop muted playsinline></video>
+        <div class="label">🚑 Urgence</div>
+      </div>
+      <div class="medical-anim">
+        <video src="https://cdnl.iconscout.com/lottie/premium/preview-watermark/doctor-checking-a-patients-heartbeat-animation-gif-download-12176274.mp4" autoplay loop muted playsinline></video>
+        <div class="label">❤️‍🩹 Soins</div>
+      </div>
     </div>
 
     <div class="mockups">
@@ -790,7 +871,6 @@
     </div>
 
     <div class="download-grid">
-      <!-- PATIENT -->
       <div class="download-card patient reveal">
         <div class="dc-head">
           <div class="dc-icon patient">
@@ -822,7 +902,6 @@
         </div>
       </div>
 
-      <!-- PHARMACIE -->
       <div class="download-card pharmacie reveal">
         <div class="dc-head">
           <div class="dc-icon pharmacie">
@@ -911,6 +990,13 @@
         e.preventDefault();
         target.scrollIntoView({behavior:'smooth', block:'start'});
       }
+    });
+  });
+
+  // Auto-play videos when visible
+  document.querySelectorAll('video').forEach(video => {
+    video.addEventListener('mouseenter', () => {
+      video.play().catch(() => {});
     });
   });
 </script>
